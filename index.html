@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B9E96" />
+  <title>my hamyar</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="./icon-192.png" alt="my hamyar" class="brand-logo" />
+        <div class="brand-title">
+          <h1>my hamyar</h1>
+          <p id="greetingText">روز خوبی داشته باشی</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="openSettingsBtn" aria-label="تنظیمات" title="تنظیمات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="pages">
+      <section class="page active" id="page-home">
+        <div class="glass hero-date">
+          <div class="shamsi-main" id="homeShamsiDate">در حال بارگذاری...</div>
+          <div class="sub-dates" id="homeSubDates"></div>
+        </div>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              آب‌وهوای آنلاین
+            </span>
+            <button class="btn btn-ghost" id="refreshWeatherBtn" style="padding:4px 10px;font-size:0.74rem;">به‌روزرسانی</button>
+          </div>
+          <div class="weather-row">
+            <div>
+              <div class="weather-temp" id="weatherTemp">--°C</div>
+              <div class="weather-meta" id="weatherDesc">در حال دریافت...</div>
+            </div>
+            <div style="text-align:left;">
+              <div id="weatherCity" style="font-weight:700;font-size:0.9rem;">تهران</div>
+              <div class="weather-meta" id="weatherExtra">باد: --</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass search-box" id="searchForm">
+          <select id="searchEngine" aria-label="موتور جست‌وجو">
+            <option value="https://www.google.com/search?q=">گوگل</option>
+            <option value="https://duckduckgo.com/?q=">داک‌داک‌گو</option>
+            <option value="https://www.bing.com/search?q=">بینگ</option>
+            <option value="https://www.youtube.com/results?search_query=">یوتیوب</option>
+            <option value="https://fa.wikipedia.org/wiki/Special:Search?search=">ویکی‌پدیا</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="جست‌وجو در وب..." required />
+          <button type="submit" class="btn btn-primary" aria-label="جست‌وجو">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </form>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">کارهای امروز</span>
+            <button class="btn btn-ghost" data-goto="tasks" style="padding:4px 10px;font-size:0.74rem;">همه کارها</button>
+          </div>
+          <div id="homeTasksPreview" class="col-gap"></div>
+        </div>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">بوکمارک‌های سریع</span>
+            <button class="btn btn-ghost" data-goto="bookmarks" style="padding:4px 10px;font-size:0.74rem;">مدیریت</button>
+          </div>
+          <div class="bookmark-grid" id="homeBookmarksPreview"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-bookmarks">
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              افزودن بوکمارک جدید
+            </span>
+          </div>
+          <form id="addBookmarkForm" class="col-gap">
+            <input class="field" id="bmTitle" placeholder="نام سایت (مثلاً: دیجی‌کالا)" required />
+            <input class="field" id="bmUrl" placeholder="آدرس سایت (مثلاً: https://digikala.com)" required />
+            <button type="submit" class="btn btn-primary">افزودن به بوکمارک‌ها</button>
+          </form>
+        </div>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">همه بوکمارک‌ها (<span id="bmCount">0</span>)</span>
+          </div>
+          <div class="bookmark-grid" id="bookmarksGrid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="glass">
+          <div class="seg-tabs">
+            <button class="seg-btn active" id="tabTasksBtn">کارها (تسک‌ها)</button>
+            <button class="seg-btn" id="tabNotesBtn">یادداشت‌ها</button>
+          </div>
+        </div>
+
+        <div id="tasksPanel" class="col-gap">
+          <form class="glass col-gap" id="addTaskForm">
+            <input class="field" id="taskInput" placeholder="عنوان کار جدید..." required />
+            <div class="row-gap">
+              <select class="field" id="taskCategory" style="flex:1;">
+                <option value="شخصی">شخصی</option>
+                <option value="کاری">کاری</option>
+                <option value="درسی">درسی</option>
+                <option value="سلامتی">سلامتی</option>
+                <option value="خرید">خرید</option>
+              </select>
+              <button type="submit" class="btn btn-primary">ثبت کار</button>
+            </div>
+          </form>
+          <div class="glass col-gap" id="tasksList"></div>
+        </div>
+
+        <div id="notesPanel" class="col-gap" style="display:none;">
+          <form class="glass col-gap" id="addNoteForm">
+            <input class="field" id="noteTitle" placeholder="عنوان یادداشت..." required />
+            <textarea class="field" id="noteBody" rows="3" placeholder="متن یادداشت..." required></textarea>
+            <button type="submit" class="btn btn-accent">ذخیره یادداشت</button>
+          </form>
+          <div class="glass col-gap" id="notesList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+              دستیار my hamyar (پردازش محلی)
+            </span>
+          </div>
+          <div class="notice">
+            این دستیار بدون نیاز به سرور یا کلید API، روی گوشی شما کار می‌کند: تسک اضافه می‌کند، فایل متنی (txt, md, csv, json) می‌خواند و کارهای داخل آن را خلاصه و ثبت می‌کند.
+          </div>
+          <div class="row-gap" style="margin-top:10px;">
+            <label class="btn btn-ghost" style="flex:1;cursor:pointer;">
+              آپلود فایل برای خلاصه‌سازی
+              <input type="file" id="assistantFileInput" accept=".txt,.md,.csv,.json" hidden />
+            </label>
+            <button class="btn btn-accent" id="assistantSummarizeBtn">خلاصه کارها</button>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="chat-box" id="assistantChat"></div>
+          <form class="row-gap" id="assistantForm" style="margin-top:10px;">
+            <input class="field" id="assistantInput" placeholder="مثلاً: اضافه کن خرید نان و شیر..." style="flex:1;" required />
+            <button type="submit" class="btn btn-primary">ارسال</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="glass">
+          <div class="card-title">
+            <button class="btn btn-ghost" id="prevMonthBtn" style="padding:4px 10px;">‹</button>
+            <span id="calMonthTitle">تقویم</span>
+            <button class="btn btn-ghost" id="nextMonthBtn" style="padding:4px 10px;">›</button>
+          </div>
+          <div class="cal-grid" id="calWeekdays"></div>
+          <div class="cal-grid" id="calDaysGrid" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">رویدادهای <span id="selectedDateLabel">امروز</span></span>
+          </div>
+          <form class="row-gap" id="addEventForm" style="margin-bottom:10px;">
+            <input class="field" id="eventInput" placeholder="عنوان رویداد جدید..." style="flex:1;" required />
+            <button type="submit" class="btn btn-primary">افزودن</button>
+          </form>
+          <div id="eventsList" class="col-gap"></div>
+        </div>
+
+        <div class="glass">
+          <div class="card-title">
+            <span class="label">اوقات شرعی آنلاین</span>
+            <span id="prayerCityLabel" style="font-size:0.76rem;color:var(--muted);">تهران</span>
+          </div>
+          <div class="prayer-grid" id="prayerGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <button class="nav-btn active" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>خانه</span>
+      </button>
+      <button class="nav-btn" data-page="bookmarks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span>بوکمارک</span>
+      </button>
+      <button class="nav-btn" data-page="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>کارها</span>
+      </button>
+      <button class="nav-btn" data-page="assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg>
+        <span>دستیار</span>
+      </button>
+      <button class="nav-btn" data-page="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        <span>تقویم</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal" id="settingsModal">
+    <div class="glass modal-sheet col-gap">
+      <div class="card-title">
+        <span>تنظیمات my hamyar</span>
+        <button class="btn btn-ghost" id="closeSettingsBtn">بستن</button>
+      </div>
+
+      <label>نام نمایشی (برای خوشامدگویی)</label>
+      <input class="field" id="settingUserName" placeholder="مثلاً: امیر" />
+
+      <label>شهر پیش‌فرض (آب‌وهوا و اوقات شرعی)</label>
+      <select class="field" id="settingCity">
+        <option value="تهران,35.6892,51.3890">تهران</option>
+        <option value="مشهد,36.2605,59.6168">مشهد</option>
+        <option value="اصفهان,32.6539,51.6660">اصفهان</option>
+        <option value="شیراز,29.5918,52.5837">شیراز</option>
+        <option value="تبریز,38.0962,46.2738">تبریز</option>
+        <option value="اهواز,31.3183,48.6706">اهواز</option>
+        <option value="کرج,35.8400,50.9391">کرج</option>
+      </select>
+
+      <label>تم ظاهری</label>
+      <select class="field" id="settingTheme">
+        <option value="dark">شیشه‌ای تیره</option>
+        <option value="light">شیشه‌ای روشن</option>
+      </select>
+
+      <label>تصویر پس‌زمینه دلخواه</label>
+      <div class="row-gap">
+        <label class="btn btn-primary" style="flex:1;cursor:pointer;">
+          انتخاب تصویر از گوشی
+          <input type="file" id="settingBgFile" accept="image/*" hidden />
+        </label>
+        <button class="btn btn-ghost" id="resetBgBtn">حذف تصویر</button>
+      </div>
+
+      <button class="btn btn-accent" id="saveSettingsBtn" style="margin-top:6px;">ذخیره تنظیمات</button>
+      <button class="btn btn-danger" id="clearAllDataBtn" style="margin-top:4px;">پاک کردن کل داده‌های ذخیره شده</button>
+    </div>
+  </div>
+
+  <script src="./tasks-assistant.js"></script>
+  <script src="./app.js"></script>
+  <script src="./patch.js"></script>
+  <script src="./bg.js"></script>
+  <script src="./gcal.js"></script>
+</body>
+</html>
